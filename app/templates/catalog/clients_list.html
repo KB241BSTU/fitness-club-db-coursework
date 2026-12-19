@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "catalog/_list_base.html" import pagination_nav %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Клиенты</h2>
+    <a class="btn btn-primary" href="{{ url_for('catalog.client_new') }}">Добавить клиента</a>
+</div>
+<form class="row g-2 mb-3" method="get">
+    <div class="col-auto">
+        <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Поиск по ФИО, телефону, email">
+    </div>
+    <div class="col-auto">
+        <select name="sort" class="form-select">
+            <option value="id" {% if sort == 'id' %}selected{% endif %}>По ID</option>
+            <option value="full_name" {% if sort == 'full_name' %}selected{% endif %}>По ФИО</option>
+            <option value="email" {% if sort == 'email' %}selected{% endif %}>По email</option>
+            <option value="birth_date" {% if sort == 'birth_date' %}selected{% endif %}>По дате рождения</option>
+        </select>
+    </div>
+    <div class="col-auto"><button class="btn btn-secondary">Применить</button></div>
+</form>
+<table class="table table-striped">
+    <thead>
+    <tr><th>ID</th><th>ФИО</th><th>Телефон</th><th>Email</th><th>Дата рождения</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for c in clients %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.full_name }}</td>
+            <td>{{ c.phone }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.birth_date or '' }}</td>
+            <td>
+                <a class="btn btn-sm btn-outline-primary" href="{{ url_for('catalog.client_edit', client_id=c.id) }}">Изменить</a>
+                <form method="post" action="{{ url_for('catalog.client_delete', client_id=c.id) }}" class="d-inline" onsubmit="return confirm('Удалить клиента?')">
+                    <button class="btn btn-sm btn-outline-danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{{ pagination_nav(pagination, 'catalog.clients_list', q, sort) }}
+{% endblock %}

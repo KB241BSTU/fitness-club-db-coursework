@@ -37,7 +37,9 @@ def create_app():
     # регистрация blueprint-ов
     from app.routes.auth import auth_bp
     from app.routes.main import main_bp
+    from app.routes.catalog import catalog_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(main_bp)
+    app.register_blueprint(catalog_bp)
 
     return app

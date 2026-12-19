@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Редактировать тренера' if trainer else 'Новый тренер' }}</h2>
+<form method="post" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">ФИО</label>
+        <input type="text" name="full_name" class="form-control" required value="{{ trainer.full_name if trainer else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Телефон</label>
+        <input type="text" name="phone" class="form-control" required value="{{ trainer.phone if trainer else '' }}">
+    </div>
+    <button class="btn btn-primary">Сохранить</button>
+    <a class="btn btn-secondary" href="{{ url_for('catalog.trainers_list') }}">Отмена</a>
+</form>
+{% endblock %}

@@ -9,11 +9,22 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
     <div class="container">
         <a class="navbar-brand" href="{{ url_for('main.index') }}">Фитнес-клуб</a>
+        {% if current_user.is_authenticated %}
+        {% set role = current_user.role if current_user.role is defined else 'client' %}
+        <div class="navbar-nav">
+            {% if role in ['admin', 'manager'] %}
+                <a class="nav-link" href="{{ url_for('catalog.clients_list') }}">Клиенты</a>
+                <a class="nav-link" href="{{ url_for('catalog.trainers_list') }}">Тренеры</a>
+                <a class="nav-link" href="{{ url_for('catalog.specializations_list') }}">Специализации</a>
+                <a class="nav-link" href="{{ url_for('catalog.halls_list') }}">Залы</a>
+            {% endif %}
+        </div>
+        {% endif %}
         <div class="ms-auto">
             {% if current_user.is_authenticated %}
                 <span class="text-light me-3">
                     {{ current_user.full_name if current_user.__class__.__name__ == 'Client' else current_user.username }}
-                    ({{ getattr(current_user, 'role', 'client') }})
+                    ({{ current_user.role if current_user.role is defined else 'client' }})
                 </span>
                 <a class="btn btn-outline-light btn-sm" href="{{ url_for('auth.logout') }}">Выйти</a>
             {% endif %}

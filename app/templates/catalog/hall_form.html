@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Редактировать зал' if hall else 'Новый зал' }}</h2>
+<form method="post" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">Название</label>
+        <input type="text" name="name" class="form-control" required value="{{ hall.name if hall else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Вместимость</label>
+        <input type="number" name="capacity" class="form-control" required min="1" value="{{ hall.capacity if hall else '' }}">
+    </div>
+    <button class="btn btn-primary">Сохранить</button>
+    <a class="btn btn-secondary" href="{{ url_for('catalog.halls_list') }}">Отмена</a>
+</form>
+{% endblock %}

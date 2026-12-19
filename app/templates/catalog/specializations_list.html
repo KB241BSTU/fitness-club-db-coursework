@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "catalog/_list_base.html" import pagination_nav %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Специализации</h2>
+    <a class="btn btn-primary" href="{{ url_for('catalog.specialization_new') }}">Добавить специализацию</a>
+</div>
+<form class="row g-2 mb-3" method="get">
+    <div class="col-auto"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Поиск по названию"></div>
+    <div class="col-auto"><button class="btn btn-secondary">Найти</button></div>
+</form>
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Название</th><th></th></tr></thead>
+    <tbody>
+    {% for s in specializations %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.name }}</td>
+            <td>
+                <a class="btn btn-sm btn-outline-primary" href="{{ url_for('catalog.specialization_edit', spec_id=s.id) }}">Изменить</a>
+                <form method="post" action="{{ url_for('catalog.specialization_delete', spec_id=s.id) }}" class="d-inline" onsubmit="return confirm('Удалить специализацию?')">
+                    <button class="btn btn-sm btn-outline-danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{{ pagination_nav(pagination, 'catalog.specializations_list', q) }}
+{% endblock %}
