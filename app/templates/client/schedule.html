@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Расписание тренировок</h2>
+<table class="table table-striped">
+    <thead><tr><th>Дата</th><th>Тренер</th><th>Зал</th><th>Тип</th><th>Длит.</th><th>Цена</th></tr></thead>
+    <tbody>
+    {% for t in trainings %}
+        <tr>
+            <td>{{ t.datetime.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ t.trainer.full_name }}</td>
+            <td>{{ t.hall.name }}</td>
+            <td>{{ t.type }}</td>
+            <td>{{ t.duration }} мин</td>
+            <td>{{ t.price }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

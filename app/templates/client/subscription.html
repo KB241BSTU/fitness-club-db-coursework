@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Мои абонементы</h2>
+{% if subscriptions %}
+<table class="table table-striped">
+    <thead><tr><th>Тип</th><th>Начало</th><th>Окончание</th><th>Статус</th><th>Цена</th></tr></thead>
+    <tbody>
+    {% for s in subscriptions %}
+        <tr>
+            <td>{{ s.subscription_type.name }}</td>
+            <td>{{ s.start_date }}</td>
+            <td>{{ s.end_date }}</td>
+            <td>{{ s.status }}</td>
+            <td>{{ s.sale_price }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Абонементов пока нет.</p>
+{% endif %}
+{% endblock %}
