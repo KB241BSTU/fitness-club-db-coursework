@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Редактировать посещение' if visit else 'Новое посещение' }}</h2>
+<form method="post" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">Клиент</label>
+        <select name="client_id" class="form-select" required>
+            {% for c in clients %}
+            <option value="{{ c.id }}" {% if visit and visit.client_id == c.id %}selected{% endif %}>{{ c.full_name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Зал</label>
+        <select name="hall_id" class="form-select" required>
+            {% for h in halls %}
+            <option value="{{ h.id }}" {% if visit and visit.hall_id == h.id %}selected{% endif %}>{{ h.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Дата и время</label>
+        <input type="datetime-local" name="datetime" class="form-control" required value="{{ visit.datetime.strftime('%Y-%m-%dT%H:%M') if visit else '' }}">
+    </div>
+    <button class="btn btn-primary">Сохранить</button>
+    <a class="btn btn-secondary" href="{{ url_for('catalog.visits_list') }}">Отмена</a>
+</form>
+{% endblock %}

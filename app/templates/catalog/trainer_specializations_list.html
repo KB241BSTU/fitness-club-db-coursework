@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "catalog/_list_base.html" import pagination_nav %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Специализации тренеров</h2>
+    <a class="btn btn-primary" href="{{ url_for('catalog.trainer_specialization_new') }}">Добавить связь</a>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>Тренер</th><th>Специализация</th><th>Уровень</th><th>Стаж (лет)</th><th></th></tr></thead>
+    <tbody>
+    {% for ts in items %}
+        <tr>
+            <td>{{ ts.trainer.full_name }}</td>
+            <td>{{ ts.specialization.name }}</td>
+            <td>{{ ts.level or '' }}</td>
+            <td>{{ ts.experience_years if ts.experience_years is not none else '' }}</td>
+            <td>
+                <a class="btn btn-sm btn-outline-primary" href="{{ url_for('catalog.trainer_specialization_edit', trainer_id=ts.trainer_id, spec_id=ts.specialization_id) }}">Изменить</a>
+                <form method="post" action="{{ url_for('catalog.trainer_specialization_delete', trainer_id=ts.trainer_id, spec_id=ts.specialization_id) }}" class="d-inline" onsubmit="return confirm('Удалить связь?')">
+                    <button class="btn btn-sm btn-outline-danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{{ pagination_nav(pagination, 'catalog.trainer_specializations_list') }}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Редактировать тип' if st else 'Новый тип абонемента' }}</h2>
+<form method="post" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">Название</label>
+        <input type="text" name="name" class="form-control" required value="{{ st.name if st else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Цена</label>
+        <input type="number" step="0.01" name="price" class="form-control" required min="0" value="{{ st.price if st else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Срок (дней)</label>
+        <input type="number" name="duration_days" class="form-control" required min="1" value="{{ st.duration_days if st else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Лимит посещений (пусто = безлимит)</label>
+        <input type="number" name="visit_limit" class="form-control" min="1" value="{{ st.visit_limit if st and st.visit_limit else '' }}">
+    </div>
+    <button class="btn btn-primary">Сохранить</button>
+    <a class="btn btn-secondary" href="{{ url_for('catalog.subscription_types_list') }}">Отмена</a>
+</form>
+{% endblock %}

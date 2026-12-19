@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Редактировать пропуск' if p else 'Новый пропуск' }}</h2>
+<form method="post" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">Абонемент</label>
+        <select name="subscription_id" class="form-select" required>
+            {% for s in subs %}
+            <option value="{{ s.id }}" {% if p and p.subscription_id == s.id %}selected{% endif %}>#{{ s.id }} — {{ s.client.full_name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Номер пропуска</label>
+        <input type="text" name="pass_number" class="form-control" required value="{{ p.pass_number if p else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Дата выдачи</label>
+        <input type="date" name="issue_date" class="form-control" required value="{{ p.issue_date.isoformat() if p else '' }}">
+    </div>
+    <div class="mb-3 form-check">
+        <input type="checkbox" name="is_active" class="form-check-input" id="is_active" {% if p and p.is_active %}checked{% endif %}>
+        <label class="form-check-label" for="is_active">Активен</label>
+    </div>
+    <button class="btn btn-primary">Сохранить</button>
+    <a class="btn btn-secondary" href="{{ url_for('catalog.passes_list') }}">Отмена</a>
+</form>
+{% endblock %}

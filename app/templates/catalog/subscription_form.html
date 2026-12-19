@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Редактировать абонемент' if sub else 'Новый абонемент' }}</h2>
+<form method="post" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">Клиент</label>
+        <select name="client_id" class="form-select" required>
+            {% for c in clients %}
+            <option value="{{ c.id }}" {% if sub and sub.client_id == c.id %}selected{% endif %}>{{ c.full_name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Тип абонемента</label>
+        <select name="subscription_type_id" class="form-select" required>
+            {% for t in types %}
+            <option value="{{ t.id }}" {% if sub and sub.subscription_type_id == t.id %}selected{% endif %}>{{ t.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Дата начала</label>
+        <input type="date" name="start_date" class="form-control" required value="{{ sub.start_date.isoformat() if sub else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Дата окончания</label>
+        <input type="date" name="end_date" class="form-control" required value="{{ sub.end_date.isoformat() if sub else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Статус</label>
+        <select name="status" class="form-select" required>
+            <option value="active" {% if sub and sub.status == 'active' %}selected{% endif %}>active</option>
+            <option value="expired" {% if sub and sub.status == 'expired' %}selected{% endif %}>expired</option>
+            <option value="cancelled" {% if sub and sub.status == 'cancelled' %}selected{% endif %}>cancelled</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Цена продажи</label>
+        <input type="number" step="0.01" name="sale_price" class="form-control" required min="0" value="{{ sub.sale_price if sub else '' }}">
+    </div>
+    <button class="btn btn-primary">Сохранить</button>
+    <a class="btn btn-secondary" href="{{ url_for('catalog.subscriptions_list') }}">Отмена</a>
+</form>
+{% endblock %}

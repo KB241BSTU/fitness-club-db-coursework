@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Редактировать связь' if ts else 'Новая связь тренер-специализация' }}</h2>
+<form method="post" class="col-md-6">
+    {% if not ts %}
+    <div class="mb-3">
+        <label class="form-label">Тренер</label>
+        <select name="trainer_id" class="form-select" required>
+            {% for t in trainers %}
+            <option value="{{ t.id }}">{{ t.full_name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Специализация</label>
+        <select name="specialization_id" class="form-select" required>
+            {% for s in specs %}
+            <option value="{{ s.id }}">{{ s.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    {% else %}
+    <p class="text-muted">Тренер: {{ ts.trainer.full_name }}, специализация: {{ ts.specialization.name }}</p>
+    {% endif %}
+    <div class="mb-3">
+        <label class="form-label">Уровень</label>
+        <input type="text" name="level" class="form-control" value="{{ ts.level if ts and ts.level else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Стаж (лет)</label>
+        <input type="number" name="experience_years" class="form-control" min="0" value="{{ ts.experience_years if ts and ts.experience_years is not none else '' }}">
+    </div>
+    <button class="btn btn-primary">Сохранить</button>
+    <a class="btn btn-secondary" href="{{ url_for('catalog.trainer_specializations_list') }}">Отмена</a>
+</form>
+{% endblock %}

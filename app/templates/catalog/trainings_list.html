@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "catalog/_list_base.html" import pagination_nav %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Тренировки</h2>
+    <a class="btn btn-primary" href="{{ url_for('catalog.training_new') }}">Добавить тренировку</a>
+</div>
+<form class="row g-2 mb-3" method="get">
+    <div class="col-auto"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Поиск по типу"></div>
+    <div class="col-auto"><button class="btn btn-secondary">Найти</button></div>
+</form>
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Дата</th><th>Тренер</th><th>Зал</th><th>Клиент</th><th>Тип</th><th>Длит.</th><th>Цена</th><th></th></tr></thead>
+    <tbody>
+    {% for t in trainings %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.datetime.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ t.trainer.full_name }}</td>
+            <td>{{ t.hall.name }}</td>
+            <td>{{ t.client.full_name }}</td>
+            <td>{{ t.type }}</td>
+            <td>{{ t.duration }}</td>
+            <td>{{ t.price }}</td>
+            <td>
+                <a class="btn btn-sm btn-outline-primary" href="{{ url_for('catalog.training_edit', training_id=t.id) }}">Изменить</a>
+                <form method="post" action="{{ url_for('catalog.training_delete', training_id=t.id) }}" class="d-inline" onsubmit="return confirm('Удалить тренировку?')">
+                    <button class="btn btn-sm btn-outline-danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{{ pagination_nav(pagination, 'catalog.trainings_list', q) }}
+{% endblock %}
