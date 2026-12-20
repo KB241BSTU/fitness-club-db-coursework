@@ -1,17 +1,18 @@
 -- функция записи изменений в журнал аудита
+-- функция записи изменений в журнал аудита
 CREATE OR REPLACE FUNCTION audit_trigger_func() RETURNS trigger AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
-        INSERT INTO audit_log(table_name, operation, user_name, old_values, new_values)
-        VALUES (TG_TABLE_NAME, 'INSERT', current_user, NULL, row_to_json(NEW)::text);
+        INSERT INTO audit_log(table_name, operation, user_name, changed_at, old_values, new_values)
+        VALUES (TG_TABLE_NAME, 'INSERT', current_user, now(), NULL, row_to_json(NEW)::text);
         RETURN NEW;
     ELSIF TG_OP = 'UPDATE' THEN
-        INSERT INTO audit_log(table_name, operation, user_name, old_values, new_values)
-        VALUES (TG_TABLE_NAME, 'UPDATE', current_user, row_to_json(OLD)::text, row_to_json(NEW)::text);
+        INSERT INTO audit_log(table_name, operation, user_name, changed_at, old_values, new_values)
+        VALUES (TG_TABLE_NAME, 'UPDATE', current_user, now(), row_to_json(OLD)::text, row_to_json(NEW)::text);
         RETURN NEW;
     ELSIF TG_OP = 'DELETE' THEN
-        INSERT INTO audit_log(table_name, operation, user_name, old_values, new_values)
-        VALUES (TG_TABLE_NAME, 'DELETE', current_user, row_to_json(OLD)::text, NULL);
+        INSERT INTO audit_log(table_name, operation, user_name, changed_at, old_values, new_values)
+        VALUES (TG_TABLE_NAME, 'DELETE', current_user, now(), row_to_json(OLD)::text, NULL);
         RETURN OLD;
     END IF;
     RETURN NULL;

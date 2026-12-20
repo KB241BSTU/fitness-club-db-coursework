@@ -273,7 +273,7 @@ class User(db.Model):
     username = db.Column(db.String(80), nullable=False, unique=True)
     password_hash = db.Column(db.String(255), nullable=False)
     role = db.Column(db.String(20), nullable=False)
-    is_blocked = db.Column(db.Boolean, nullable=False, default=False)
+    is_blocked = db.Column(db.Boolean, nullable=True, default=False)
     # роль только из допустимых
     __table_args__ = (
         CheckConstraint("role IN ('admin', 'manager')", name="ck_user_role"),
