@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Импорт клиентов из CSV</h2>
+<form method="post" enctype="multipart/form-data" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">Файл CSV (колонки: full_name, phone, email, password)</label>
+        <input type="file" name="file" class="form-control" required accept=".csv">
+    </div>
+    <button class="btn btn-primary">Загрузить</button>
+</form>
+
+{% if protocol %}
+<h3 class="mt-4">Протокол импорта</h3>
+<p>Принято: <strong>{{ protocol.accepted }}</strong>, отклонено: <strong>{{ protocol.rejected|length }}</strong></p>
+{% if protocol.rejected %}
+<table class="table table-sm table-striped">
+    <thead><tr><th>Строка</th><th>Причина</th><th>Данные</th></tr></thead>
+    <tbody>
+    {% for r in protocol.rejected %}
+        <tr><td>{{ r.line }}</td><td>{{ r.reason }}</td><td>{{ r.row }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endif %}
+{% endblock %}

@@ -16,18 +16,14 @@ def create_app():
     migrate.init_app(app, db)
     login_manager.init_app(app)
 
-    # куда отправлять неавторизованных
     login_manager.login_view = "auth.login"
     login_manager.login_message = "Требуется вход в систему"
 
     from app import models
-
-    # загрузка пользователя для flask-login
     from app.models import User, Client
 
     @login_manager.user_loader
     def load_user(user_id):
-        # id вида "u:1" или "c:2"
         if user_id.startswith("u:"):
             return User.query.get(int(user_id[2:]))
         if user_id.startswith("c:"):
@@ -40,10 +36,13 @@ def create_app():
     from app.routes.catalog import catalog_bp
     from app.routes.client import client_bp
     from app.routes.reports import reports_bp
-    app.register_blueprint(reports_bp)
+    from app.routes.import_data import import_bp
+
     app.register_blueprint(auth_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(catalog_bp)
     app.register_blueprint(client_bp)
+    app.register_blueprint(reports_bp)
+    app.register_blueprint(import_bp)
 
     return app

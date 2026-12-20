@@ -268,12 +268,12 @@ class Pass(db.Model):
 # пользователь-сотрудник (администратор или менеджер)
 class User(db.Model):
     __tablename__ = "user"
-
+    
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), nullable=False, unique=True)
     password_hash = db.Column(db.String(255), nullable=False)
     role = db.Column(db.String(20), nullable=False)
-
+    is_blocked = db.Column(db.Boolean, nullable=False, default=False)
     # роль только из допустимых
     __table_args__ = (
         CheckConstraint("role IN ('admin', 'manager')", name="ck_user_role"),
@@ -298,3 +298,16 @@ class User(db.Model):
 
     def get_id(self):
         return f"u:{self.id}"
+
+
+# журнал аудита изменений
+class AuditLog(db.Model):
+    __tablename__ = "audit_log"
+
+    id = db.Column(db.Integer, primary_key=True)
+    table_name = db.Column(db.String(100), nullable=False)
+    operation = db.Column(db.String(10), nullable=False)  # INSERT/UPDATE/DELETE
+    user_name = db.Column(db.String(100), nullable=True)
+    changed_at = db.Column(db.DateTime, nullable=False, default=db.func.now())
+    old_values = db.Column(db.Text, nullable=True)
+    new_values = db.Column(db.Text, nullable=True)

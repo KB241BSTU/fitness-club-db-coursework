@@ -148,3 +148,12 @@ def expiring_subscriptions():
     """)
     rows = db.session.execute(sql).fetchall()
     return render_template("reports/expiring_subscriptions.html", rows=rows)
+
+
+@reports_bp.route("/audit")
+@role_required("admin")
+def audit_log():
+    from app.models import AuditLog
+    page = request.args.get("page", 1, type=int)
+    pagination = AuditLog.query.order_by(AuditLog.changed_at.desc()).paginate(page=page, per_page=20, error_out=False)
+    return render_template("reports/audit_log.html", logs=pagination.items, pagination=pagination)

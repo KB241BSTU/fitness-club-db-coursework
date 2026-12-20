@@ -22,6 +22,10 @@
                 <form method="post" action="{{ url_for('catalog.subscription_delete', sub_id=s.id) }}" class="d-inline" onsubmit="return confirm('Удалить абонемент?')">
                     <button class="btn btn-sm btn-outline-danger">Удалить</button>
                 </form>
+                <form method="post" action="{{ url_for('catalog.subscription_renew', sub_id=s.id) }}" class="d-inline">
+                    <input type="hidden" name="days" value="30">
+                    <button class="btn btn-sm btn-outline-success">Продлить на 30 дней</button>
+                </form>
             </td>
         </tr>
     {% endfor %}

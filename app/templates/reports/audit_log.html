@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Журнал аудита</h2>
+<table class="table table-sm table-striped">
+    <thead><tr><th>Время</th><th>Таблица</th><th>Операция</th><th>Пользователь</th><th>Старые</th><th>Новые</th></tr></thead>
+    <tbody>
+    {% for l in logs %}
+        <tr>
+            <td>{{ l.changed_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            <td>{{ l.table_name }}</td>
+            <td>{{ l.operation }}</td>
+            <td>{{ l.user_name }}</td>
+            <td><small>{{ l.old_values or '' }}</small></td>
+            <td><small>{{ l.new_values or '' }}</small></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

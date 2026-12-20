@@ -712,3 +712,35 @@ def trainer_specialization_delete(trainer_id, spec_id):
         db.session.rollback()
         flash("Нельзя удалить связь", "danger")
     return redirect(url_for("catalog.trainer_specializations_list"))
+
+@catalog_bp.route("/subscriptions/<int:sub_id>/renew", methods=["POST"])
+@role_required("admin", "manager")
+def subscription_renew(sub_id):
+    from sqlalchemy import text
+    days = int(request.form.get("days", 30))
+    try:
+        db.session.execute(text("CALL renew_subscription(:id, :days)"), {"id": sub_id, "days": days})
+        db.session.commit()
+        flash(f"Абонемент продлён на {days} дней", "success")
+    except Exception as e:
+        db.session.rollback()
+        flash(f"Ошибка продления: {e}", "danger")
+    return redirect(url_for("catalog.subscriptions_list"))
+
+
+@catalog_bp.route("/users")
+@role_required("admin")
+def users_list():
+    from app.models import User
+    users = User.query.order_by(User.id).all()
+    return render_template("catalog/users_list.html", users=users)
+
+@catalog_bp.route("/users/<int:user_id>/block", methods=["POST"])
+@role_required("admin")
+def user_block(user_id):
+    from app.models import User
+    user = User.query.get_or_404(user_id)
+    user.is_blocked = not user.is_blocked
+    db.session.commit()
+    flash(f"Пользователь {'заблокирован' if user.is_blocked else 'разблокирован'}", "success")
+    return redirect(url_for("catalog.users_list"))
