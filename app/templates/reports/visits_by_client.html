@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Посещения по клиентам</h2>
+<form class="row g-2 mb-3" method="get">
+    <div class="col-auto"><input type="date" name="date_from" value="{{ date_from }}" class="form-control"></div>
+    <div class="col-auto"><input type="date" name="date_to" value="{{ date_to }}" class="form-control"></div>
+    <div class="col-auto"><button class="btn btn-secondary">Показать</button></div>
+    <div class="col-auto"><a class="btn btn-outline-success" href="?date_from={{ date_from }}&date_to={{ date_to }}&format=json">JSON</a></div>
+    <div class="col-auto"><a class="btn btn-outline-success" href="?date_from={{ date_from }}&date_to={{ date_to }}&format=csv">CSV</a></div>
+    <div class="col-auto"><a class="btn btn-outline-success" href="?date_from={{ date_from }}&date_to={{ date_to }}&format=pdf">PDF</a></div>
+</form>
+<table class="table table-striped">
+    <thead><tr><th>ФИО</th><th>Email</th><th>Посещений</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+        <tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

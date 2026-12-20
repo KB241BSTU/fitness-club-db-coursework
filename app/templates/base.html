@@ -23,6 +23,7 @@
                 <a class="nav-link" href="{{ url_for('catalog.subscriptions_list') }}">Абонементы</a>
                 <a class="nav-link" href="{{ url_for('catalog.passes_list') }}">Пропуска</a>
                 <a class="nav-link" href="{{ url_for('catalog.trainer_specializations_list') }}">Спец. тренеров</a>
+                <a class="nav-link" href="{{ url_for('reports.visits_by_client') }}">Отчёты</a>
             {% elif role == 'client' %}
                 <a class="nav-link" href="{{ url_for('client.schedule') }}">Расписание</a>
                 <a class="nav-link" href="{{ url_for('client.subscription') }}">Мой абонемент</a>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Загрузка тренеров</h2>
+<table class="table table-striped">
+    <thead><tr><th>Тренер</th><th>Тренировок</th><th>Сумма</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+        <tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -3,6 +3,7 @@ from flask import Blueprint, render_template, abort
 from flask_login import login_required, current_user
 from functools import wraps
 from flask import redirect, url_for
+import subprocess
 
 main_bp = Blueprint("main", __name__)
 
@@ -45,3 +46,17 @@ def manager_home():
 @role_required("client")
 def client_home():
     return render_template("client_home.html")
+
+
+@main_bp.route("/admin/backup", methods=["POST"])
+@role_required("admin")
+def admin_backup():
+    result = subprocess.run(
+        ["/home/alex/projects/fitness_club/scripts/backup.sh"],
+        capture_output=True, text=True
+    )
+    if result.returncode == 0:
+        flash("Резервная копия создана", "success")
+    else:
+        flash(f"Ошибка резервного копирования: {result.stderr}", "danger")
+    return redirect(url_for("main.admin_home"))

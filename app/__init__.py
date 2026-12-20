@@ -39,6 +39,8 @@ def create_app():
     from app.routes.main import main_bp
     from app.routes.catalog import catalog_bp
     from app.routes.client import client_bp
+    from app.routes.reports import reports_bp
+    app.register_blueprint(reports_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(catalog_bp)

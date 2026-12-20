@@ -3,3 +3,7 @@
 <h2>Панель администратора</h2>
 <p>Разделы управления появятся на следующих этапах.</p>
 {% endblock %}
+
+<form method="post" action="{{ url_for('main.admin_backup') }}" class="mt-3">
+    <button class="btn btn-warning">Создать резервную копию</button>
+</form>

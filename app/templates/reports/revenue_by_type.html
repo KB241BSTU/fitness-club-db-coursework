@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Выручка по типам абонементов</h2>
+<table class="table table-striped">
+    <thead><tr><th>Тип</th><th>Продано</th><th>Выручка</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+        <tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
